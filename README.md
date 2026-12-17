@@ -9,9 +9,8 @@ A reproducible research prototype for behavioural analytics, ML-based reliabilit
 - Baseline vs reliability-guided adaptive *simulation* using the interaction dataset
 - Agent-role behavioural summaries and ablation experiment scaffold
 - Optional LangGraph workflow and optional LangSmith tracing hooks
-- Framework adapter interfaces for LangChain, AutoGen, and CrewAI experiments
 
-> Research integrity: the baseline/adaptive simulator is a controlled prototype, not evidence of measured performance by live LangChain, AutoGen, or CrewAI agents. The adapters are integration points. Actual framework comparisons require executing equivalent tasks through each framework and logging their real outcomes. Do not report simulated outputs as empirical framework results.
+
 
 ## Quick start
 Python 3.10+ is recommended.
@@ -31,8 +30,6 @@ python -m src.run_pipeline --data data/raw/ai_multi_agent_interactions_2026.csv
 
 The pipeline creates model metrics, predictions, behavioural summaries, and baseline/adaptive simulation results under `results/`.
 
-If no dataset is available, generate a clearly labelled synthetic demonstration dataset:
-
 ```bash
 python -m src.make_demo_data --output data/demo_interactions.csv --rows 2000
 python -m src.run_pipeline --data data/demo_interactions.csv --demo
@@ -48,11 +45,6 @@ The target is `success` (1 = successful interaction, 0 = failed interaction). Fo
 The default pre-execution model excludes post-execution/outcome variables, including `success`, `partial_success_score`, `hallucination_flag`, `human_override`, `outcome_summary`, `latency_seconds`, `energy_consumption_kwh`, and `cost_usd`. `conflict_score` and `iteration_count` are also excluded from the default pre-execution feature set because they may only become available during or after execution. You may add time-available dynamic features for an explicitly defined in-execution prediction task, but must document the prediction time.
 
 The default split is stratified and held out. For repeated interactions from the same task/agent, consider grouped or temporal splitting to avoid leakage. All preprocessing is fitted on training data only.
-
-## Optional integrations
-- **LangGraph:** install the optional package and use `src/integrations/langgraph_flow.py`.
-- **LangSmith:** set `LANGCHAIN_TRACING_V2=true` and `LANGCHAIN_API_KEY` only if you have an account/key. Never commit secrets.
-- **LangChain / AutoGen / CrewAI:** adapters in `src/framework_adapters/` define a common event contract. Implement actual framework-specific execution in separate experiment scripts before claiming a live comparison.
 
 ## Repository layout
 ```text
