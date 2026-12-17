@@ -78,4 +78,4 @@ tests/
 Record dataset version/license, task IDs, model and package versions, random seeds, train/validation/test split, thresholds, model hyperparameters, retry limits, and all framework-specific deviations. Report mean ± SD and confidence intervals across repeated independent runs. Use paired statistical tests only when runs/tasks are genuinely matched.
 
 ## Citation
-Add the final paper citation and DOI here after publication.
+Aamir, M. AI Multi-Agent Systems Interaction Dataset 2026. https://www.kaggle.com/datasets/aamir28/ai-multi-agent-systems-interaction-dataset-2026 (2026). Accessed: 2026-12-17.
